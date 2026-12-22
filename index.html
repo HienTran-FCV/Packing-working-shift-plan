@@ -1,448 +1,491 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Working Shift Plan Demo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <style>
-    :root {
-      font-family: Arial, sans-serif;
-      color: #183047;
-      background: #f1f5f9;
-    }
+<title>Working Shift Plan V2</title>
 
-    body {
-      margin: 0;
-    }
+<style>
+:root {
+    font-family: Arial, sans-serif;
+    color: #183047;
+    background: #f1f5f9;
+}
 
-    header {
-      background: #075985;
-      color: white;
-      padding: 20px 16px;
-    }
+body {
+    margin: 0;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
+header {
+    background: #075985;
+    color: #fff;
+    padding: 18px;
+}
 
-    header small {
-      color: #d7edff;
-    }
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
 
-    main {
-      max-width: 720px;
-      margin: auto;
-      padding: 14px;
-    }
+main {
+    max-width: 760px;
+    margin: auto;
+    padding: 14px;
+}
 
-    .card {
-      background: white;
-      padding: 16px;
-      margin: 12px 0;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px #102c4212;
-    }
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    box-shadow: 0 2px 8px #102c4212;
+}
 
-    .notice {
-      background: #fff3cd;
-      border-left: 4px solid #f59e0b;
-      padding: 12px;
-      font-size: 13px;
-    }
+.notice {
+    background: #fff3cd;
+    border-left: 4px solid #f59e0b;
+    padding: 12px;
+    font-size: 13px;
+}
 
-    label {
-      display: block;
-      margin: 12px 0 5px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 12px 0 5px;
+}
 
-    select,
-    input {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #bac8d5;
-      border-radius: 9px;
-      font: inherit;
-    }
+select,
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #bac8d5;
+    border-radius: 9px;
+    font: inherit;
+}
 
-    .buttons,
-    .filters {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
+.buttons,
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
 
-    .filters > div {
-      flex: 1;
-      min-width: 0;
-    }
+.filters > div {
+    flex: 1;
+    min-width: 0;
+}
 
-    button {
-      flex: 1;
-      padding: 12px 8px;
-      border: 0;
-      border-radius: 10px;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-    }
+button {
+    flex: 1;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-    /* Nút chưa được chọn */
-    button.modebtn {
-      background: #e0edf6;
-      color: #075985;
-    }
+button.modebtn {
+    background: #e0edf6;
+    color: #075985;
+}
 
-    /* Nút đang được chọn */
-    button.modebtn.active {
-      background: #075985;
-      color: white;
-      box-shadow: 0 0 0 3px #93c5fd;
-    }
+button.modebtn.active {
+    background: #075985;
+    color: white;
+    box-shadow: 0 0 0 3px #93c5fd;
+}
 
-    button:focus-visible {
-      outline: 3px solid #f59e0b;
-      outline-offset: 3px;
-    }
+button.action {
+    background: #075985;
+    color: white;
+    width: 100%;
+    margin-top: 12px;
+}
 
-    .entry {
-      border-top: 1px solid #e2e8f0;
-      padding: 12px 0;
-    }
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+}
 
-    .entry strong {
-      display: block;
-      margin-bottom: 7px;
-    }
+.entry {
+    border-top: 1px solid #e2e8f0;
+    padding: 12px 0;
+}
 
-    .badge {
-      display: inline-block;
-      padding: 5px 8px;
-      border-radius: 7px;
-      margin: 3px 5px 0 0;
-      background: #e2e8f0;
-      font-size: 13px;
-    }
+.entry strong {
+    display: block;
+    margin-bottom: 7px;
+}
 
-    .off {
-      background: #ffc7c7;
-    }
+.badge {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 7px;
+    margin: 3px 5px 0 0;
+    background: #e2e8f0;
+    font-size: 13px;
+}
 
-    .m {
-      background: #bceaa6;
-    }
+.off {
+    background: #ffc7c7;
+}
 
-    .a {
-      background: #b9e5ff;
-    }
+.m {
+    background: #bceaa6;
+}
 
-    .n {
-      background: #ffe0b6;
-    }
+.a {
+    background: #b9e5ff;
+}
 
-    .leave {
-      background: #aee5ff;
-    }
+.n {
+    background: #ffe0b6;
+}
 
-    .muted {
-      color: #64748b;
-      font-size: 13px;
-    }
+.leave {
+    background: #aee5ff;
+}
 
-    @media (max-width: 360px) {
-      .buttons {
+.muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.error {
+    color: #a92323;
+}
+
+.success {
+    color: #166534;
+}
+
+@media (max-width: 360px) {
+    .buttons {
         flex-direction: column;
-      }
     }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
+<header>
     <h1>Working Shift Plan</h1>
-    <small>TBA + CFA | Bản demo trên điện thoại</small>
-  </header>
+    <small>TBA + CFA | Xem lịch trên điện thoại</small>
+</header>
 
-  <main>
+<main>
 
-    <div class="notice">
-      <strong>DỮ LIỆU GIẢ LẬP.</strong>
-      Chưa có đăng nhập PIN, đồng bộ Excel hay lịch nhân viên thực tế.
-    </div>
+<div class="notice">
+    <strong>Chế độ thử nghiệm.</strong>
+    File Excel chỉ được đọc trên thiết bị này.
+    Chưa đồng bộ cho nhân viên khác, chưa có đăng nhập PIN.
+    Không đưa dữ liệu nhân viên thật lên GitHub Public.
+</div>
 
-    <section class="card">
+<section class="card">
 
-      <label for="group">Nhóm</label>
-      <select id="group">
-        <option>TBA</option>
-        <option>CFA</option>
-      </select>
+    <h2 style="font-size:18px">1. Nhập lịch Excel</h2>
 
-      <label for="person">Nhân viên mẫu</label>
-      <select id="person"></select>
+    <label for="excel">
+        Chọn file .xlsx từ điện thoại hoặc máy tính
+    </label>
 
-      <div class="buttons">
+    <input
+        type="file"
+        id="excel"
+        accept=".xlsx,.xlsm,.xls"
+    >
 
-        <button
-          type="button"
-          id="mine"
-          class="modebtn active"
-          aria-pressed="true">
-          Lịch của tôi
-        </button>
+    <button
+        class="action"
+        type="button"
+        id="load">
+        Đọc file Excel
+    </button>
 
-        <button
-          type="button"
-          id="all"
-          class="modebtn"
-          aria-pressed="false">
-          Lịch toàn nhóm
-        </button>
-
-      </div>
-
-      <div class="filters">
-
-        <div>
-          <label for="date">Từ ngày</label>
-          <input
-            type="date"
-            id="date"
-            value="2026-12-21">
-        </div>
-
-        <div>
-          <label for="days">Hiển thị</label>
-          <select id="days">
-            <option value="7">7 ngày</option>
-            <option value="31">31 ngày</option>
-          </select>
-        </div>
-
-      </div>
-
-    </section>
-
-    <section class="card">
-      <h2 id="title">Lịch của tôi</h2>
-      <div id="results"></div>
-    </section>
-
-    <p class="muted">
-      Không đưa ID, PIN hoặc lịch nhân viên thật lên GitHub Public.
-      Bản này chỉ để kiểm tra giao diện.
+    <p
+        id="status"
+        class="muted"
+        role="status"
+        aria-live="polite">
+        Chưa tải lịch. Đang hiển thị dữ liệu mẫu.
     </p>
 
-  </main>
+</section>
 
-  <script>
-    (() => {
+<section class="card">
 
-      // Danh sách nhân viên giả lập
-      const people = {
+    <label for="group">Nhóm</label>
+
+    <select id="group">
+        <option>TBA</option>
+        <option>CFA</option>
+    </select>
+
+    <label for="person">Nhân viên</label>
+
+    <select id="person"></select>
+
+    <div class="buttons">
+
+        <button
+            type="button"
+            id="mine"
+            class="modebtn active"
+            aria-pressed="true">
+            Lịch của tôi
+        </button>
+
+        <button
+            type="button"
+            id="all"
+            class="modebtn"
+            aria-pressed="false">
+            Lịch toàn nhóm
+        </button>
+
+    </div>
+
+    <div class="filters">
+
+        <div>
+            <label for="date">Từ ngày</label>
+
+            <input
+                type="date"
+                id="date"
+                value="2026-12-21">
+        </div>
+
+        <div>
+            <label for="days">Hiển thị</label>
+
+            <select id="days">
+                <option value="7">7 ngày</option>
+                <option value="14">14 ngày</option>
+                <option value="21">21 ngày</option>
+                <option value="31">31 ngày</option>
+            </select>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h2
+        id="title"
+        style="font-size:19px">
+        Lịch của tôi
+    </h2>
+
+    <div id="results"></div>
+
+</section>
+
+<p class="muted">
+    Lưu ý: Đọc .xlsx cần thư viện SheetJS tải từ CDN.
+    Nếu mạng công ty chặn CDN, tính năng sẽ không hoạt động;
+    cần triển khai thư viện cục bộ sau khi được phê duyệt.
+</p>
+
+</main>
+
+<!-- Thư viện xử lý XLSX chạy trong trình duyệt -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<script>
+(() => {
+
+    const $ = id => document.getElementById(id);
+
+    let mode = 'mine';
+
+    // Dữ liệu nhân viên mẫu
+    let people = {
         TBA: [
-          ['TBA-01', 'Nhân viên mẫu TBA 01'],
-          ['TBA-02', 'Nhân viên mẫu TBA 02'],
-          ['TBA-03', 'Nhân viên mẫu TBA 03']
+            ['TBA-01', 'Nhân viên mẫu TBA 01'],
+            ['TBA-02', 'Nhân viên mẫu TBA 02']
         ],
-
         CFA: [
-          ['CFA-01', 'Nhân viên mẫu CFA 01'],
-          ['CFA-02', 'Nhân viên mẫu CFA 02'],
-          ['CFA-03', 'Nhân viên mẫu CFA 03']
+            ['CFA-01', 'Nhân viên mẫu CFA 01'],
+            ['CFA-02', 'Nhân viên mẫu CFA 02']
         ]
-      };
+    };
 
-      // Mã ca làm việc
-      const codes = [
-        'M',
-        'A',
-        'N',
-        'OFF',
-        'M2',
-        'SH',
-        'M1'
-      ];
+    let records = [];
 
-      const $ = id => document.getElementById(id);
+    const sampleCodes = [
+        'M', 'A', 'N', 'OFF', 'M2', 'SH', 'M1'
+    ];
 
-      // Mặc định xem lịch cá nhân
-      let mode = 'mine';
+    // Tạo dữ liệu mẫu
+    for (const group of ['TBA', 'CFA']) {
 
-      // Cập nhật danh sách nhân viên khi đổi nhóm
-      function updatePeople() {
+        for (const [id, name] of people[group]) {
 
-        $('person').replaceChildren();
+            for (let day = 0; day < 31; day++) {
 
-        people[$('group').value].forEach(([id, name]) => {
+                const d = new Date(2026, 11, 21 + day);
 
-          const option = document.createElement('option');
+                const code = sampleCodes[
+                    (day + (id.endsWith('02') ? 2 : 0))
+                    % sampleCodes.length
+                ];
 
-          option.value = id;
-          option.textContent = name;
+                records.push({
+                    group,
+                    id,
+                    name,
+                    date: localISO(d),
+                    bs: '',
+                    ns: code,
+                    as: '',
+                    leave: ''
+                });
 
-          $('person').append(option);
-
-        });
-
-        render();
-      }
-
-      // Hiển thị lịch làm việc
-      function render() {
-
-        // Cập nhật màu nút theo chế độ đang chọn
-        ['mine', 'all'].forEach(id => {
-
-          const active =
-            (id === 'mine') === (mode === 'mine');
-
-          $(id).classList.toggle('active', active);
-
-          $(id).setAttribute(
-            'aria-pressed',
-            String(active)
-          );
-
-        });
-
-        const group = $('group').value;
-        const selected = $('person').value;
-        const list = $('results');
-
-        list.replaceChildren();
-
-        $('title').textContent =
-          mode === 'mine'
-            ? 'Lịch của tôi'
-            : 'Lịch toàn nhóm';
-
-        const start = $('date').value;
-
-        if (!start) {
-          list.textContent = 'Hãy chọn ngày bắt đầu.';
-          return;
+            }
         }
+    }
 
-        const count = Number($('days').value);
+    // Chuyển ngày thành YYYY-MM-DD
+    function localISO(d) {
 
-        const members =
-          mode === 'mine'
-            ? people[group].filter(p => p[0] === selected)
-            : people[group];
-
-        for (let day = 0; day < count; day++) {
-
-          const d = new Date(start + 'T12:00:00');
-
-          d.setDate(d.getDate() + day);
-
-          const date =
-            d.getFullYear() + '-' +
+        return d.getFullYear() + '-' +
             String(d.getMonth() + 1).padStart(2, '0') + '-' +
             String(d.getDate()).padStart(2, '0');
 
-          members.forEach(([id, name]) => {
+    }
 
-            const memberIndex =
-              people[group].findIndex(p => p[0] === id);
+    // Đọc giá trị ô Excel
+    function cell(sheet, address) {
 
-            const code =
-              codes[(day + memberIndex * 2) % codes.length];
+        const c = sheet[address];
 
-            const item = document.createElement('div');
-            item.className = 'entry';
+        return c
+            ? String(
+                c.w !== undefined
+                    ? c.w
+                    : c.v ?? ''
+              ).trim()
+            : '';
 
-            const heading = document.createElement('strong');
+    }
 
-            heading.textContent =
-              date +
-              (mode === 'team' ? ' · ' + name : '');
+    // Đọc ngày Excel
+    function dateValue(c) {
 
-            item.append(heading);
+        if (!c) return '';
 
-            const badge = document.createElement('span');
+        if (c.t === 'd') {
+            return localISO(c.v);
+        }
 
-            badge.className =
-              'badge ' +
-              (
-                code === 'OFF' ? 'off' :
-                code.startsWith('M') ? 'm' :
-                code === 'A' ? 'a' :
-                code === 'N' ? 'n' : ''
-              );
+        if (typeof c.v === 'number') {
 
-            badge.textContent = 'NS: ' + code;
+            const x = XLSX.SSF.parse_date_code(c.v);
 
-            item.append(badge);
+            return x
+                ? x.y + '-' +
+                  String(x.m).padStart(2, '0') + '-' +
+                  String(x.d).padStart(2, '0')
+                : '';
 
-            // Ví dụ hiển thị nghỉ phép
-            if (code === 'A' && day % 3 === 0) {
+        }
 
-              const leave = document.createElement('span');
+        const t = String(c.v || '');
 
-              leave.className = 'badge leave';
-              leave.textContent = 'LEAVE: AL';
+        const match = t.match(
+            /^(\d{4})-(\d\d)-(\d\d)/
+        );
 
-              item.append(leave);
+        return match ? match[0] : '';
+
+    }
+
+    // Đọc dữ liệu lịch từ sheet Excel
+    function parseGroup(
+        wb,
+        sheetName,
+        group,
+        dateRow,
+        startRow
+    ) {
+
+        const sh = wb.Sheets[sheetName];
+
+        if (!sh) {
+            throw Error(
+                'Không tìm thấy sheet ' + sheetName
+            );
+        }
+
+        const output = [];
+        const members = new Map();
+
+        for (
+            let row = startRow;
+            row < startRow + 45;
+            row++
+        ) {
+
+            const id = cell(sh, 'B' + row);
+            const name = cell(sh, 'C' + row);
+
+            if (
+                !id ||
+                !name ||
+                !/^\d+$/.test(id)
+            ) {
+                continue;
             }
 
-            list.append(item);
+            members.set(id, [id, name]);
 
-          });
-        }
-      }
+            for (
+                let col = 3;
+                col < 131;
+                col += 4
+            ) {
 
-      // Sự kiện thay đổi nhóm
-      $('group').addEventListener(
-        'change',
-        updatePeople
-      );
+                const addr = XLSX.utils.encode_cell({
+                    r: dateRow - 1,
+                    c: col
+                });
 
-      // Sự kiện thay đổi nhân viên
-      $('person').addEventListener(
-        'change',
-        render
-      );
+                const date = dateValue(sh[addr]);
 
-      // Sự kiện thay đổi ngày
-      $('date').addEventListener(
-        'change',
-        render
-      );
+                if (!date) continue;
 
-      // Sự kiện thay đổi số ngày hiển thị
-      $('days').addEventListener(
-        'change',
-        render
-      );
+                const vals = [];
 
-      // Chọn lịch cá nhân
-      $('mine').addEventListener('click', () => {
+                for (let k = 0; k < 4; k++) {
 
-        mode = 'mine';
-        render();
+                    vals.push(
+                        cell(
+                            sh,
+                            XLSX.utils.encode_cell({
+                                r: row - 1,
+                                c: col + k
+                            })
+                        )
+                    );
 
-      });
+                }
 
-      // Chọn lịch toàn nhóm
-      $('all').addEventListener('click', () => {
+                if (vals.some(Boolean)) {
 
-        mode = 'team';
-        render();
-
-      });
-
-      // Khởi tạo giao diện
-      updatePeople();
-
-    })();
-  </script>
-
-</body>
-</html>
+                    output.push({
+                        group,
+                        id,
+                        name,
+                        date,
+                        bs: vals[0],
+                        ns: vals[1],
+                        as: vals[2],
+                        leave:
